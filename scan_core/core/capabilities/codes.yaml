@@ -1,1 +1,53 @@
-# Capability codes (day 1)
+schema_version: "1.0"
+categories:
+  - чтение
+  - изменение_страницы
+  - отправка
+  - исполнение
+  - закрепление
+  - динамика
+capabilities:
+  - code: READ_COOKIE
+    category: чтение
+    severity: high
+    description: Чтение cookie браузера.
+  - code: READ_FS
+    category: чтение
+    severity: medium
+    description: Чтение файлов с диска.
+  - code: READ_ENV
+    category: чтение
+    severity: high
+    description: Чтение переменных окружения.
+  - code: READ_CLIPBOARD
+    category: чтение
+    severity: medium
+    description: Чтение буфера обмена.
+  - code: KEYLOG
+    category: чтение
+    severity: high
+    description: Перехват нажатий клавиш.
+  - code: PAGE_MUTATE
+    category: изменение_страницы
+    severity: medium
+    description: Изменение содержимого страницы.
+  - code: SPAWN_TAB
+    category: изменение_страницы
+    severity: low
+    description: Открытие новых вкладок или окон.
+  - code: NET_EXFIL
+    category: отправка
+    severity: high
+    description: Отправка данных во внешнюю сеть.
+  - code: EXEC
+    category: исполнение
+    severity: high
+    description: Исполнение системных команд.
+  - code: PERSIST
+    category: закрепление
+    severity: medium
+    description: Закрепление в системе между запусками.
+  - code: DYNAMIC_EVAL
+    category: динамика
+    severity: high
+    description: Динамическое исполнение кода из строки.
