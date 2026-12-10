@@ -18,3 +18,4 @@ include = ["scan_core*", "apps*", "services*", "infra*"]
 
 [tool.ruff]
 line-length = 100
+exclude = ["data/corpus"]
