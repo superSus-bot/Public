@@ -1,0 +1,64 @@
+schema_version: "1.0"
+sources:
+  - name: os.environ.get
+    capability: READ_ENV
+    confidence: 0.95
+  - name: os.getenv
+    capability: READ_ENV
+    confidence: 0.95
+  - name: getpass.getpass
+    capability: READ_ENV
+    confidence: 0.95
+  - name: input
+    capability: READ_ENV
+    confidence: 0.8
+  - name: open
+    capability: READ_FS
+    confidence: 0.7
+  - name: pathlib.Path.read_text
+    capability: READ_FS
+    confidence: 0.8
+  - name: pathlib.Path.read_bytes
+    capability: READ_FS
+    confidence: 0.8
+  - name: pandas.read_csv
+    capability: READ_FS
+    confidence: 0.6
+sinks:
+  - name: requests.post
+    capability: NET_EXFIL
+    confidence: 0.9
+  - name: requests.put
+    capability: NET_EXFIL
+    confidence: 0.9
+  - name: requests.get
+    capability: NET_EXFIL
+    confidence: 0.7
+  - name: httpx.post
+    capability: NET_EXFIL
+    confidence: 0.9
+  - name: urllib.request.urlopen
+    capability: NET_EXFIL
+    confidence: 0.8
+  - name: subprocess.run
+    capability: EXEC
+    confidence: 0.9
+  - name: subprocess.Popen
+    capability: EXEC
+    confidence: 0.9
+  - name: os.system
+    capability: EXEC
+    confidence: 0.9
+  - name: os.popen
+    capability: EXEC
+    confidence: 0.8
+carriers:
+  - name: base64.b64encode
+    flags: [opaque]
+    confidence: 0.9
+  - name: base64.b64decode
+    flags: [opaque]
+    confidence: 0.9
+  - name: json.dumps
+    flags: []
+    confidence: 0.9
