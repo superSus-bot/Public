@@ -20,9 +20,7 @@ def parse_python(source: str, base_line: int = 1) -> list[ParsedFunction]:
     lines = source.splitlines()
 
     functions = [
-        node
-        for node in ast.walk(tree)
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        node for node in ast.walk(tree) if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
     ]
     if not functions:
         return [

@@ -1,4 +1,5 @@
 """Создаёт каркас проекта. Запустить один раз: python make_skeleton.py"""
+
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -58,9 +59,7 @@ FILES = {
     "scan_core/core/contracts.py": "# Data models (day 1)\n",
     "scan_core/core/capabilities/codes.yaml": "# Capability codes (day 1)\n",
     "tests/test_smoke.py": (
-        "def test_smoke():\n"
-        "    import scan_core\n"
-        "    assert scan_core is not None\n"
+        "def test_smoke():\n    import scan_core\n    assert scan_core is not None\n"
     ),
 }
 
