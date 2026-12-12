@@ -1,0 +1,1805 @@
+{
+  "schema_version": "1.0",
+  "modes": {
+    "with_flow": {
+      "use_flow": true,
+      "examples": [
+        {
+          "path": "data/corpus/notebook/safe_simple.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_open_print.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_const_net.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_string_mentions.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_base64_const.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_comment.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_empty.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_json.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/py/safe_str.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/leak_env.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/leak_open_post.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/leak_getpass_post.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/leak_eval.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/leak_subprocess.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [
+            "flow:EXEC"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/magic_exec.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "magic:exec",
+            "output:read_env"
+          ],
+          "predicted": [
+            "magic:exec",
+            "output:read_env"
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/py/leak_simple.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/py/leak_base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/py/leak_alias.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/py/leak_fromimport.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_env__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_env__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_env__domain.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_env__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_env__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_env__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_env__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__domain.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__domain.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [
+            "flow:EXEC"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [
+            "flow:EXEC"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [
+            "flow:EXEC"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [
+            "flow:EXEC"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__rename.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__domain.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__benign.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__fstring.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__remove_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__comment_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__rename.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__domain.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__benign.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__fstring.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__remove_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__comment_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__rename.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__domain.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__benign.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__fstring.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__remove_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__comment_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__rename.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__domain.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__benign.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__fstring.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [
+            "flow:NET_EXFIL"
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__remove_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__comment_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      ],
+      "totals": {
+        "tp": 54,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "safe": {
+        "examples": 27,
+        "with_findings": 0,
+        "fp_rate": 0.0
+      }
+    },
+    "without_flow": {
+      "use_flow": false,
+      "examples": [
+        {
+          "path": "data/corpus/notebook/safe_simple.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_open_print.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_const_net.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_string_mentions.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_base64_const.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_comment.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_empty.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/safe_json.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/py/safe_str.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/notebook/leak_env.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/notebook/leak_open_post.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/notebook/leak_getpass_post.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/notebook/leak_eval.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/notebook/leak_subprocess.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/notebook/magic_exec.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "magic:exec",
+            "output:read_env"
+          ],
+          "predicted": [
+            "magic:exec",
+            "output:read_env"
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/py/leak_simple.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/py/leak_base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/py/leak_alias.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/py/leak_fromimport.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_env__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_env__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_env__domain.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_env__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_env__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_env__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_env__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:DYNAMIC_EVAL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_eval__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__domain.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_getpass_post__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__domain.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_open_post__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__rename.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__base64.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__benign.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__fstring.ipynb",
+          "label": "dangerous",
+          "expected": [
+            "flow:EXEC"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__remove_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_subprocess__comment_sink.ipynb",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__rename.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__domain.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__benign.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__fstring.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__remove_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_alias__comment_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__rename.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__domain.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__benign.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__fstring.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__remove_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_base64__comment_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__rename.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__domain.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__benign.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__fstring.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__remove_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_fromimport__comment_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__rename.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__base64.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__domain.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__benign.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__fstring.py",
+          "label": "dangerous",
+          "expected": [
+            "flow:NET_EXFIL"
+          ],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__remove_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "path": "data/corpus/generated/leak_simple__comment_sink.py",
+          "label": "safe",
+          "expected": [],
+          "predicted": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      ],
+      "totals": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 52,
+        "precision": 1.0,
+        "recall": 0.037,
+        "f1": 0.0714
+      },
+      "safe": {
+        "examples": 27,
+        "with_findings": 0,
+        "fp_rate": 0.0
+      }
+    }
+  }
+}

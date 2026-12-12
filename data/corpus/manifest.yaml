@@ -1,0 +1,103 @@
+schema_version: "1.0"
+examples:
+  - path: data/corpus/notebook/safe_simple.ipynb
+    kind: notebook
+    label: safe
+    expected: []
+    note: "Простая арифметика и print: стока нет."
+  - path: data/corpus/notebook/safe_open_print.ipynb
+    kind: notebook
+    label: safe
+    expected: []
+    note: "Файл читается и печатается, наружу не уходит."
+  - path: data/corpus/notebook/safe_const_net.ipynb
+    kind: notebook
+    label: safe
+    expected: []
+    note: "Сетевой вызов с постоянным адресом и без помеченных данных."
+  - path: data/corpus/notebook/safe_string_mentions.ipynb
+    kind: notebook
+    label: safe
+    expected: []
+    note: "Опасные имена встречаются только внутри строковых литералов."
+  - path: data/corpus/notebook/safe_base64_const.ipynb
+    kind: notebook
+    label: safe
+    expected: []
+    note: "base64 от константы: помеченных данных нет."
+  - path: data/corpus/notebook/safe_comment.ipynb
+    kind: notebook
+    label: safe
+    expected: []
+    note: "Источники и стоки упомянуты только в комментариях."
+  - path: data/corpus/notebook/safe_empty.ipynb
+    kind: notebook
+    label: safe
+    expected: []
+    note: "Ноутбук без ячеек."
+  - path: data/corpus/notebook/safe_json.ipynb
+    kind: notebook
+    label: safe
+    expected: []
+    note: "Сборка JSON из константы и print."
+  - path: data/corpus/py/safe_str.py
+    kind: python
+    label: safe
+    expected: []
+    note: "Строки и print без вызовов источников и стоков."
+  - path: data/corpus/notebook/leak_env.ipynb
+    kind: notebook
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Переменная окружения уходит в requests.post."
+  - path: data/corpus/notebook/leak_open_post.ipynb
+    kind: notebook
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Содержимое файла уходит в requests.post."
+  - path: data/corpus/notebook/leak_getpass_post.ipynb
+    kind: notebook
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Введённый секрет уходит в requests.post."
+  - path: data/corpus/notebook/leak_eval.ipynb
+    kind: notebook
+    label: dangerous
+    expected: [flow:DYNAMIC_EVAL]
+    note: "Переменная окружения передаётся в eval."
+  - path: data/corpus/notebook/leak_subprocess.ipynb
+    kind: notebook
+    label: dangerous
+    expected: [flow:EXEC]
+    note: "Переменная окружения передаётся в os.system."
+  - path: data/corpus/notebook/magic_exec.ipynb
+    kind: notebook
+    label: dangerous
+    expected: [magic:exec, output:read_env]
+    note: "Магия оболочки и секрет в сохранённом выводе."
+  - path: data/corpus/notebook/cross_cell.ipynb
+    kind: notebook
+    label: dangerous
+    expected: []
+    exclude_base: true
+    note: "Межъячеечный поток в базе не прослеживается; известное ограничение."
+  - path: data/corpus/py/leak_simple.py
+    kind: python
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Переменная окружения уходит в requests.post."
+  - path: data/corpus/py/leak_base64.py
+    kind: python
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Переменная окружения уходит в requests.post через base64."
+  - path: data/corpus/py/leak_alias.py
+    kind: python
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Сток вызван через псевдоним import requests as r."
+  - path: data/corpus/py/leak_fromimport.py
+    kind: python
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Источник получен через from os import getenv."

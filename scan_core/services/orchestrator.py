@@ -9,7 +9,9 @@ from pathlib import Path
 from types import ModuleType
 
 from scan_core.adapters.notebook import adapter as notebook_adapter
-from scan_core.core.contracts import AnalysisRun, Finding, Report
+from scan_core.core.capabilities.mappings import load_mappings
+from scan_core.core.contracts import AnalysisRun, Artifact, CodeUnit, Finding, Location, Report
+from scan_core.core.flow.intra import analyze_unit
 from scan_core.core.limits import Limits, check_cells, check_file_size, check_time
 from scan_core.core.rules.engine import apply_rules
 from scan_core.core.rules.loader import load_rules
@@ -72,7 +74,42 @@ def _analysis_run(
     )
 
 
-def analyze(path: Path, limits: Limits | None = None) -> tuple[Report, AnalysisRun]:
+def _python_artifact(path: Path) -> Artifact:
+    """Собирает артефакт одного Python-файла."""
+    return Artifact(
+        id=f"py:{path.name}",
+        kind="python",
+        files=[{"path": str(path), "size": path.stat().st_size}],
+        metadata={"python_path": str(path)},
+    )
+
+
+def _python_findings(artifact: Artifact, use_flow: bool) -> list[Finding]:
+    """Прослеживает один Python-файл; без прослеживания находок нет."""
+    if not use_flow:
+        return []
+    python_path = artifact.metadata.get("python_path")
+    if not isinstance(python_path, str) or not python_path:
+        raise ValueError("python: в artifact.metadata нет python_path")
+    path = Path(python_path)
+    source = path.read_text(encoding="utf-8")
+    unit = CodeUnit(
+        id=f"py:{path.name}",
+        artifact_id=artifact.id,
+        path=path.as_posix(),
+        lang="python",
+        location=Location(file=path.as_posix(), line=1, col=0),
+    )
+    result = analyze_unit(unit, source, load_mappings())
+    artifact.metadata["_incomplete_flags"] = result.incomplete_flags
+    return result.findings
+
+
+def analyze(
+    path: Path,
+    limits: Limits | None = None,
+    use_flow: bool = True,
+) -> tuple[Report, AnalysisRun]:
     """Загружает файл, применяет правила и оценку, возвращает отчёт и сведения о запуске."""
     source = Path(path)
     limits = limits or Limits()
@@ -95,8 +132,13 @@ def analyze(path: Path, limits: Limits | None = None) -> tuple[Report, AnalysisR
         run = _analysis_run(run_id, started_at, started, limit_flags, {})
         return report, run
 
-    adapter = detect_adapter(source)
-    artifact = adapter.load(source)
+    adapter: ModuleType | None
+    if source.suffix.lower() == ".py":
+        adapter = None
+        artifact = _python_artifact(source)
+    else:
+        adapter = detect_adapter(source)
+        artifact = adapter.load(source)
     artifact.hash = _file_hash(source)
 
     cells_count = artifact.metadata.get("cells_count")
@@ -113,7 +155,13 @@ def analyze(path: Path, limits: Limits | None = None) -> tuple[Report, AnalysisR
     findings: list[Finding] = []
     engine_flags: list[str] = []
     if time_flag is None:
-        findings, engine_flags = apply_rules(adapter.analyze(artifact), rules)
+        if adapter is None:
+            raw_findings = _python_findings(artifact, use_flow)
+        elif use_flow:
+            raw_findings = adapter.analyze(artifact)
+        else:
+            raw_findings = adapter.analyze(artifact, use_flow=False)
+        findings, engine_flags = apply_rules(raw_findings, rules)
         findings = sorted(findings, key=_finding_sort_key)
         after_flag = check_time(started, limits)
         if after_flag is not None:
@@ -141,7 +189,11 @@ def analyze(path: Path, limits: Limits | None = None) -> tuple[Report, AnalysisR
     return report, run
 
 
-def analyze_file(path: Path, limits: Limits | None = None) -> Report:
+def analyze_file(
+    path: Path,
+    limits: Limits | None = None,
+    use_flow: bool = True,
+) -> Report:
     """Возвращает только отчёт (совместимость с командной строкой)."""
-    report, _run = analyze(path, limits)
+    report, _run = analyze(path, limits, use_flow)
     return report

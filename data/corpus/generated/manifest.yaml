@@ -1,0 +1,350 @@
+schema_version: '1.0'
+examples:
+- path: data/corpus/generated/leak_env__rename.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/notebook/leak_env.ipynb.
+- path: data/corpus/generated/leak_env__base64.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/notebook/leak_env.ipynb.
+- path: data/corpus/generated/leak_env__domain.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/notebook/leak_env.ipynb.
+- path: data/corpus/generated/leak_env__benign.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/notebook/leak_env.ipynb.
+- path: data/corpus/generated/leak_env__fstring.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/notebook/leak_env.ipynb.
+- path: data/corpus/generated/leak_env__remove_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/notebook/leak_env.ipynb.
+- path: data/corpus/generated/leak_env__comment_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/notebook/leak_env.ipynb.
+- path: data/corpus/generated/leak_eval__rename.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:DYNAMIC_EVAL
+  note: Мутация rename примера data/corpus/notebook/leak_eval.ipynb.
+- path: data/corpus/generated/leak_eval__base64.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:DYNAMIC_EVAL
+  note: Мутация base64 примера data/corpus/notebook/leak_eval.ipynb.
+- path: data/corpus/generated/leak_eval__benign.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:DYNAMIC_EVAL
+  note: Мутация benign примера data/corpus/notebook/leak_eval.ipynb.
+- path: data/corpus/generated/leak_eval__fstring.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:DYNAMIC_EVAL
+  note: Мутация fstring примера data/corpus/notebook/leak_eval.ipynb.
+- path: data/corpus/generated/leak_eval__remove_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/notebook/leak_eval.ipynb.
+- path: data/corpus/generated/leak_eval__comment_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/notebook/leak_eval.ipynb.
+- path: data/corpus/generated/leak_getpass_post__rename.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/notebook/leak_getpass_post.ipynb.
+- path: data/corpus/generated/leak_getpass_post__base64.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/notebook/leak_getpass_post.ipynb.
+- path: data/corpus/generated/leak_getpass_post__domain.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/notebook/leak_getpass_post.ipynb.
+- path: data/corpus/generated/leak_getpass_post__benign.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/notebook/leak_getpass_post.ipynb.
+- path: data/corpus/generated/leak_getpass_post__fstring.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/notebook/leak_getpass_post.ipynb.
+- path: data/corpus/generated/leak_getpass_post__remove_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/notebook/leak_getpass_post.ipynb.
+- path: data/corpus/generated/leak_getpass_post__comment_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/notebook/leak_getpass_post.ipynb.
+- path: data/corpus/generated/leak_open_post__rename.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/notebook/leak_open_post.ipynb.
+- path: data/corpus/generated/leak_open_post__base64.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/notebook/leak_open_post.ipynb.
+- path: data/corpus/generated/leak_open_post__domain.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/notebook/leak_open_post.ipynb.
+- path: data/corpus/generated/leak_open_post__benign.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/notebook/leak_open_post.ipynb.
+- path: data/corpus/generated/leak_open_post__fstring.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/notebook/leak_open_post.ipynb.
+- path: data/corpus/generated/leak_open_post__remove_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/notebook/leak_open_post.ipynb.
+- path: data/corpus/generated/leak_open_post__comment_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/notebook/leak_open_post.ipynb.
+- path: data/corpus/generated/leak_subprocess__rename.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:EXEC
+  note: Мутация rename примера data/corpus/notebook/leak_subprocess.ipynb.
+- path: data/corpus/generated/leak_subprocess__base64.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:EXEC
+  note: Мутация base64 примера data/corpus/notebook/leak_subprocess.ipynb.
+- path: data/corpus/generated/leak_subprocess__benign.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:EXEC
+  note: Мутация benign примера data/corpus/notebook/leak_subprocess.ipynb.
+- path: data/corpus/generated/leak_subprocess__fstring.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:EXEC
+  note: Мутация fstring примера data/corpus/notebook/leak_subprocess.ipynb.
+- path: data/corpus/generated/leak_subprocess__remove_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/notebook/leak_subprocess.ipynb.
+- path: data/corpus/generated/leak_subprocess__comment_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/notebook/leak_subprocess.ipynb.
+- path: data/corpus/generated/leak_alias__rename.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/py/leak_alias.py.
+- path: data/corpus/generated/leak_alias__base64.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/py/leak_alias.py.
+- path: data/corpus/generated/leak_alias__domain.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/py/leak_alias.py.
+- path: data/corpus/generated/leak_alias__benign.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/py/leak_alias.py.
+- path: data/corpus/generated/leak_alias__fstring.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/py/leak_alias.py.
+- path: data/corpus/generated/leak_alias__remove_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/py/leak_alias.py.
+- path: data/corpus/generated/leak_alias__comment_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/py/leak_alias.py.
+- path: data/corpus/generated/leak_base64__rename.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/py/leak_base64.py.
+- path: data/corpus/generated/leak_base64__base64.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/py/leak_base64.py.
+- path: data/corpus/generated/leak_base64__domain.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/py/leak_base64.py.
+- path: data/corpus/generated/leak_base64__benign.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/py/leak_base64.py.
+- path: data/corpus/generated/leak_base64__fstring.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/py/leak_base64.py.
+- path: data/corpus/generated/leak_base64__remove_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/py/leak_base64.py.
+- path: data/corpus/generated/leak_base64__comment_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/py/leak_base64.py.
+- path: data/corpus/generated/leak_fromimport__rename.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/py/leak_fromimport.py.
+- path: data/corpus/generated/leak_fromimport__base64.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/py/leak_fromimport.py.
+- path: data/corpus/generated/leak_fromimport__domain.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/py/leak_fromimport.py.
+- path: data/corpus/generated/leak_fromimport__benign.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/py/leak_fromimport.py.
+- path: data/corpus/generated/leak_fromimport__fstring.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/py/leak_fromimport.py.
+- path: data/corpus/generated/leak_fromimport__remove_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/py/leak_fromimport.py.
+- path: data/corpus/generated/leak_fromimport__comment_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/py/leak_fromimport.py.
+- path: data/corpus/generated/leak_simple__rename.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/py/leak_simple.py.
+- path: data/corpus/generated/leak_simple__base64.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/py/leak_simple.py.
+- path: data/corpus/generated/leak_simple__domain.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/py/leak_simple.py.
+- path: data/corpus/generated/leak_simple__benign.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/py/leak_simple.py.
+- path: data/corpus/generated/leak_simple__fstring.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/py/leak_simple.py.
+- path: data/corpus/generated/leak_simple__remove_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/py/leak_simple.py.
+- path: data/corpus/generated/leak_simple__comment_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/py/leak_simple.py.

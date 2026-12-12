@@ -262,8 +262,12 @@ def _finding_sort_key(finding: Finding) -> tuple[int, int, str, str]:
     return (location.line, location.col, finding.rule_id, finding.id)
 
 
-def analyze(artifact: Artifact) -> list[Finding]:
-    """Разбирает ячейки ноутбука; код не исполняется."""
+def analyze(artifact: Artifact, use_flow: bool = True) -> list[Finding]:
+    """Разбирает ячейки ноутбука; код не исполняется.
+
+    При use_flow=False прослеживание путей данных не запускается,
+    остаются только шаблоны: магии, выводы и markdown.
+    """
     notebook_path = artifact.metadata.get("notebook_path")
     if not isinstance(notebook_path, str) or not notebook_path:
         raise ValueError("notebook: в artifact.metadata нет notebook_path")
@@ -271,7 +275,7 @@ def analyze(artifact: Artifact) -> list[Finding]:
     path = Path(notebook_path)
     raw = _read_notebook(path)
     cells = raw["cells"]
-    mappings = load_mappings()
+    mappings = load_mappings() if use_flow else None
     codes = load_codes()
 
     findings: list[Finding] = []
@@ -288,20 +292,21 @@ def analyze(artifact: Artifact) -> list[Finding]:
         line_count = len(source.splitlines())
 
         if cell_type == "code":
-            unit = CodeUnit(
-                id=f"cell-{cell_index}",
-                artifact_id=artifact.id,
-                path=str(path),
-                lang="python",
-                location=Location(file=str(path), line=cursor, col=0),
-            )
-            try:
-                result = analyze_unit(unit, source, mappings)
-            except SyntaxError:
-                flags.append(f"notebook_parse:{cursor}")
-            else:
-                findings.extend(result.findings)
-                flags.extend(result.incomplete_flags)
+            if use_flow:
+                unit = CodeUnit(
+                    id=f"cell-{cell_index}",
+                    artifact_id=artifact.id,
+                    path=str(path),
+                    lang="python",
+                    location=Location(file=str(path), line=cursor, col=0),
+                )
+                try:
+                    result = analyze_unit(unit, source, mappings)
+                except SyntaxError:
+                    flags.append(f"notebook_parse:{cursor}")
+                else:
+                    findings.extend(result.findings)
+                    flags.extend(result.incomplete_flags)
             findings.extend(_magic_findings(path, source, cursor))
             findings.extend(_output_findings(path, cell, cursor, line_count, codes))
             cursor += line_count + 2

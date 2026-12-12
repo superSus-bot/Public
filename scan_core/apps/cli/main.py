@@ -24,6 +24,14 @@ def _build_parser() -> argparse.ArgumentParser:
     report = subparsers.add_parser("report", help="показать краткое резюме по файлу")
     report.add_argument("file", type=Path, help="путь к файлу")
 
+    bench = subparsers.add_parser("bench", help="показать показатели корпуса")
+    bench.add_argument(
+        "--no-flow",
+        action="store_true",
+        help="считать только режим без прослеживания",
+    )
+    bench.add_argument("--json", type=Path, help="куда сохранить JSON")
+
     return parser
 
 
@@ -52,6 +60,23 @@ def _cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_bench(args: argparse.Namespace) -> int:
+    root = Path(__file__).resolve().parents[3]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from bench import evaluate as bench_evaluate
+
+    data = bench_evaluate.evaluate_corpus(only_no_flow=args.no_flow)
+    target = bench_evaluate.save_results(data, args.json)
+    sys.stdout.write(bench_evaluate.render_table(data))
+    try:
+        shown = target.relative_to(root)
+    except ValueError:
+        shown = target
+    sys.stdout.write(f"JSON: {shown.as_posix()}\n")
+    return 0
+
+
 def _use_utf8_output() -> None:
     """Печатает в UTF-8 независимо от кодовой страницы Windows."""
     for stream in (sys.stdout, sys.stderr):
@@ -64,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
     _use_utf8_output()
     parser = _build_parser()
     args = parser.parse_args(argv)
-    handlers = {"analyze": _cmd_analyze, "report": _cmd_report}
+    handlers = {"analyze": _cmd_analyze, "report": _cmd_report, "bench": _cmd_bench}
     try:
         return handlers[args.command](args)
     except Exception as exc:  # noqa: BLE001 - ошибку показываем пользователю
