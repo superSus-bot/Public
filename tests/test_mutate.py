@@ -57,6 +57,19 @@ def test_rename_and_base64_keep_the_finding():
             assert expected <= _rules(item), item["path"]
 
 
+def test_cross_cell_rename_keeps_flow():
+    mutate.generate()
+
+    items = [
+        item
+        for item in _generated_examples()
+        if item["path"].endswith("cross_cell__rename.ipynb")
+    ]
+
+    assert items
+    assert "flow:NET_EXFIL" in _rules(items[0])
+
+
 def test_generator_is_deterministic():
     mutate.generate()
     first = {

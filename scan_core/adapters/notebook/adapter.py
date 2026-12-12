@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 
@@ -24,6 +25,7 @@ from scan_core.core.contracts import (
 from scan_core.core.flow.intra import analyze_unit
 
 KIND = "notebook"
+MAX_REPAIR_STEPS = 100
 
 
 def detect(path: Path | str) -> bool:
@@ -102,6 +104,70 @@ def _dedupe(items: list[str]) -> list[str]:
             seen.add(item)
             result.append(item)
     return result
+
+
+def _dedupe_findings(findings: list[Finding]) -> list[Finding]:
+    """Убирает находки с одинаковым id, сохраняя порядок."""
+    result: list[Finding] = []
+    seen: set[str] = set()
+    for finding in findings:
+        if finding.id in seen:
+            continue
+        seen.add(finding.id)
+        result.append(finding)
+    return result
+
+
+def _indent_of(line: str) -> str:
+    return line[: len(line) - len(line.lstrip())]
+
+
+def _replacement_statement(line: str) -> str:
+    """Строка-заглушка с тем же отступом, чтобы блоки остались целыми."""
+    return f"{_indent_of(line)}pass"
+
+
+def _is_magic_line(line: str) -> bool:
+    return any(pattern.search(line) for pattern, _capability, _description in MAGIC_PATTERNS)
+
+
+def _fallback_module(lines: list[str]) -> str:
+    """Последний рубеж: оставляет номера строк, но убирает весь код."""
+    return "\n".join("pass" if line.strip() else "" for line in lines)
+
+
+def _parse_merged_module(
+    lines_by_number: dict[int, str],
+    replaced: set[int],
+) -> tuple[str, set[int]]:
+    """Собирает единый модуль, заменяя неразбираемые строки на pass.
+
+    Номера строк сохраняются: позиция N в модуле соответствует N в ноутбуке.
+    """
+    if not lines_by_number:
+        return "", set()
+    last_line = max(lines_by_number)
+    lines = [lines_by_number.get(number, "") for number in range(1, last_line + 1)]
+    markers = set(replaced)
+
+    for _attempt in range(min(len(lines) + 1, MAX_REPAIR_STEPS + 1)):
+        try:
+            ast.parse("\n".join(lines))
+        except (SyntaxError, ValueError) as exc:
+            index = (getattr(exc, "lineno", 1) or 1) - 1
+            if not 0 <= index < len(lines):
+                return _fallback_module(lines), set(range(1, len(lines) + 1))
+            number = index + 1
+            if number in markers:
+                if lines[index].strip():
+                    lines[index] = ""
+                    continue
+                return _fallback_module(lines), set(range(1, len(lines) + 1))
+            markers.add(number)
+            lines[index] = _replacement_statement(lines[index])
+        else:
+            return "\n".join(lines), markers
+    return _fallback_module(lines), set(range(1, len(lines) + 1))
 
 
 def _simple_finding(
@@ -281,8 +347,11 @@ def analyze(artifact: Artifact, use_flow: bool = True) -> list[Finding]:
     findings: list[Finding] = []
     flags: list[str] = []
     cursor = 1
+    module_lines: dict[int, str] = {}
+    replaced_lines: set[int] = set()
+    cell_spans: list[tuple[int, int]] = []
 
-    for cell_index, cell in enumerate(cells, start=1):
+    for cell in cells:
         if not isinstance(cell, dict):
             cursor += 1
             continue
@@ -292,21 +361,14 @@ def analyze(artifact: Artifact, use_flow: bool = True) -> list[Finding]:
         line_count = len(source.splitlines())
 
         if cell_type == "code":
-            if use_flow:
-                unit = CodeUnit(
-                    id=f"cell-{cell_index}",
-                    artifact_id=artifact.id,
-                    path=str(path),
-                    lang="python",
-                    location=Location(file=str(path), line=cursor, col=0),
-                )
-                try:
-                    result = analyze_unit(unit, source, mappings)
-                except SyntaxError:
-                    flags.append(f"notebook_parse:{cursor}")
+            for offset, line in enumerate(source.splitlines()):
+                number = cursor + offset
+                if _is_magic_line(line):
+                    module_lines[number] = _replacement_statement(line)
+                    replaced_lines.add(number)
                 else:
-                    findings.extend(result.findings)
-                    flags.extend(result.incomplete_flags)
+                    module_lines[number] = line
+            cell_spans.append((cursor, line_count))
             findings.extend(_magic_findings(path, source, cursor))
             findings.extend(_output_findings(path, cell, cursor, line_count, codes))
             cursor += line_count + 2
@@ -318,6 +380,28 @@ def analyze(artifact: Artifact, use_flow: bool = True) -> list[Finding]:
         else:
             cursor += 1
 
+    if use_flow and module_lines:
+        merged, replaced = _parse_merged_module(module_lines, replaced_lines)
+        if merged:
+            unit = CodeUnit(
+                id="notebook-module",
+                artifact_id=artifact.id,
+                path=str(path),
+                lang="python",
+                location=Location(file=str(path), line=1, col=0),
+            )
+            try:
+                result = analyze_unit(unit, merged, mappings)
+            except SyntaxError:
+                flags.append("notebook_parse:1")
+            else:
+                findings.extend(result.findings)
+                flags.extend(result.incomplete_flags)
+        for start, count in cell_spans:
+            if any(number in replaced for number in range(start, start + count)):
+                flags.append(f"notebook_parse:{start}")
+
     artifact.metadata["_incomplete_flags"] = _dedupe(flags)
+    findings = _dedupe_findings(findings)
     findings.sort(key=_finding_sort_key)
     return findings

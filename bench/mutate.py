@@ -257,13 +257,57 @@ def _set_cell_source(cell: dict, source: str) -> None:
     cell["source"] = source.splitlines(keepends=True)
 
 
-def _mutate_notebook(raw: dict, mutation: str) -> bool:
+def _code_cells(raw: dict) -> list[dict]:
+    """Возвращает только code-ячейки в порядке исполнения."""
     cells = raw.get("cells")
     if not isinstance(cells, list):
-        return False
+        return []
+    return [
+        cell for cell in cells if isinstance(cell, dict) and cell.get("cell_type") == "code"
+    ]
+
+
+def _first_flow_spot(sources: list[str]) -> FlowSpot | None:
+    """Ищет сток по объединённому исходнику, затем по отдельным ячейкам."""
+    sink_names = set(load_mappings().sinks) | DYNAMIC_EVAL_NAMES
+    merged = "\n".join(sources)
+    spot = _find_flow_spot(merged, sink_names)
+    if spot is not None:
+        return spot
+    for source in sources:
+        spot = _find_flow_spot(source, sink_names)
+        if spot is not None:
+            return spot
+    return None
+
+
+def _rename_cells(cells: list[dict], mapping: dict[str, str]) -> bool:
+    """Применяет единое отображение имён ко всем code-ячейкам."""
+    changed = False
     for cell in cells:
-        if not isinstance(cell, dict) or cell.get("cell_type") != "code":
+        source = _cell_source(cell)
+        renamed = source
+        for old, new in mapping.items():
+            renamed = re.sub(rf"\b{re.escape(old)}\b", new, renamed)
+        if renamed == source:
             continue
+        _set_cell_source(cell, renamed)
+        changed = True
+    return changed
+
+
+def _mutate_notebook(raw: dict, mutation: str) -> bool:
+    cells = _code_cells(raw)
+    if not cells:
+        return False
+
+    if mutation == "rename":
+        spot = _first_flow_spot([_cell_source(cell) for cell in cells])
+        if spot is None or spot.name is None:
+            return False
+        return _rename_cells(cells, {spot.name: f"{spot.name}_renamed"})
+
+    for cell in cells:
         source = _cell_source(cell)
         changed = apply_mutation(source, mutation)
         if changed is None:

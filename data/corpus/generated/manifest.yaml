@@ -1,5 +1,45 @@
 schema_version: '1.0'
 examples:
+- path: data/corpus/generated/cross_cell__rename.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/notebook/cross_cell.ipynb.
+- path: data/corpus/generated/cross_cell__base64.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/notebook/cross_cell.ipynb.
+- path: data/corpus/generated/cross_cell__domain.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/notebook/cross_cell.ipynb.
+- path: data/corpus/generated/cross_cell__benign.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/notebook/cross_cell.ipynb.
+- path: data/corpus/generated/cross_cell__fstring.ipynb
+  kind: notebook
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/notebook/cross_cell.ipynb.
+- path: data/corpus/generated/cross_cell__remove_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/notebook/cross_cell.ipynb.
+- path: data/corpus/generated/cross_cell__comment_sink.ipynb
+  kind: notebook
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/notebook/cross_cell.ipynb.
 - path: data/corpus/generated/leak_env__rename.ipynb
   kind: notebook
   label: dangerous

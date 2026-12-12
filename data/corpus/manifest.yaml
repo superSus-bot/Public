@@ -78,9 +78,8 @@ examples:
   - path: data/corpus/notebook/cross_cell.ipynb
     kind: notebook
     label: dangerous
-    expected: []
-    exclude_base: true
-    note: "Межъячеечный поток в базе не прослеживается; известное ограничение."
+    expected: [flow:NET_EXFIL]
+    note: "Межъячеечный поток прослеживается с дня 8."
   - path: data/corpus/py/leak_simple.py
     kind: python
     label: dangerous
