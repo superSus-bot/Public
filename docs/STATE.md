@@ -1,6 +1,6 @@
 # Состояние проекта
 
-Обновлено: 10.12.2026, после дня 4 и проверки качества.
+Обновлено: 11.12.2026, после дня 5.
 
 ## Готово
 - Подготовка: окружение `.venv`, установлены pydantic, pytest, ruff, pyyaml; проект зарегистрирован (`pip install -e .`).
@@ -20,14 +20,18 @@
 - День 4: образцы `safe_simple.ipynb`, `leak_env.ipynb`, `magic_exec.ipynb` и тесты `tests/test_notebook_adapter.py`; pytest и ruff зелёные.
 - День 4, проверка качества: `tests/test_notebook_robustness.py` — битый JSON, пустые ячейки, строковые `source` и `outputs.text`, `raw`-ячейки, выводы только с картинкой, магии, детерминизм и вложенный поиск ноутбуков.
 - День 4, проверка качества: `scan_core/adapters/notebook/adapter.py` теперь находит `.ipynb` во вложенных папках; `bench/check_quality.py` проверяет направления импортов, запрещённые вызовы и импорты, детерминизм ноутбуков и `print` вне `__main__`; все проверки `OK`.
+- День 5: оркестратор `scan_core/services/orchestrator.py` — выбор адаптера, SHA-256 файла, сортировка находок по строке/столбцу/id, оценка риска и сборка `Report`.
+- День 5: CLI `scan_core/apps/cli/main.py` — подкоманды `analyze` (JSON, `-o/--output`, `--pretty`) и `report` (краткое резюме); точка входа `scan` в `pyproject.toml`.
+- День 5: тесты `tests/test_orchestrator.py`; `scan analyze` на `leak_env.ipynb` даёт находку `flow:NET_EXFIL`, на `safe_simple.ipynb` — пустой отчёт; pytest (53) и ruff зелёные.
 
 ## Дальше по плану
-- День 5: CLI и JSON-отчёт + золотые тесты.
+- День 6: правила и оценка v0 + лимиты.
 
 ## Известные проблемы
 - Резолвер импортов продублирован в `match.py` и `intra.py`; объединить при вводе IR.
+- Рабочие CLI и оркестратор лежат в `scan_core/apps` и `scan_core/services` по заданию дня 5; верхнеуровневые `apps/` и `services/` пока остаются пустыми заглушками.
 
 ## Принятые решения
 - tree-sitter отложен до недели 2 (неделе 1 не нужен).
 - `os.environ["KEY"]` считается источником `os.environ`; действие и уверенность берутся из записи `os.environ.get`.
-- Корневой `main.py` удалён как лишний (CLI будет в `apps/cli/main.py`).
+- Корневой `main.py` удалён как лишний (CLI в `scan_core/apps/cli/main.py`).

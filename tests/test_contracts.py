@@ -25,7 +25,6 @@ def _finding() -> Finding:
                 nodes=[],
                 locations=[loc],
                 minimal_fragment="x = 1",
-                reproducer_hash="abc",
             )
         ],
         evidence="текст доказательства",

@@ -3,11 +3,14 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "scan-core"
+name = "Aardvark"
 version = "0.1.0"
 description = "Local pre-install check of small programs"
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2"]
+
+[project.scripts]
+scan = "scan_core.apps.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
