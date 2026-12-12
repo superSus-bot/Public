@@ -24,6 +24,7 @@ from scan_core.core.flow.labels import TaintLabel
 
 HIGH_SEVERITY = {"NET_EXFIL", "EXEC", "DYNAMIC_EVAL"}
 DYNAMIC_EVAL_NAMES = {"eval", "exec", "compile", "__import__"}
+CONTAINER_METHODS = {"append", "extend", "add", "update", "insert"}
 
 
 @dataclass
@@ -152,6 +153,18 @@ def _dedupe(items: list[str]) -> list[str]:
             seen.add(item)
             result.append(item)
     return result
+
+
+def _dotted_target(node: ast.AST | None) -> str:
+    """Строит ключ окружения для имени, атрибута или подписки."""
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        base = _dotted_target(node.value)
+        return f"{base}.{node.attr}" if base else node.attr
+    if isinstance(node, ast.Subscript):
+        return _dotted_target(node.value)
+    return ""
 
 
 class _FunctionFlow:
@@ -324,6 +337,26 @@ class _FunctionFlow:
         label = self._expr_label(value, env)
         self._bind_target(target, label, env)
 
+    def _clear_prefix(self, env: dict[str, TaintLabel], name: str) -> None:
+        """Убирает метки вложенных атрибутов при перезаписи основы."""
+        if not name:
+            return
+        prefix = f"{name}."
+        for key in [item for item in env if item.startswith(prefix)]:
+            env.pop(key, None)
+
+    def _refresh_base(self, env: dict[str, TaintLabel], base: str) -> None:
+        """Пересчитывает метку основы по оставшимся атрибутам."""
+        if not base:
+            return
+        prefix = f"{base}."
+        labels = [value for key, value in env.items() if key.startswith(prefix)]
+        merged = _merge_labels(labels)
+        if merged is None:
+            env.pop(base, None)
+        else:
+            env[base] = merged
+
     def _bind_target(
         self,
         target: ast.AST,
@@ -331,10 +364,25 @@ class _FunctionFlow:
         env: dict[str, TaintLabel],
     ) -> None:
         if isinstance(target, ast.Name):
+            self._clear_prefix(env, target.id)
             if label is None:
                 env.pop(target.id, None)
             else:
                 env[target.id] = label
+        elif isinstance(target, ast.Attribute):
+            key = _dotted_target(target)
+            base = _dotted_target(target.value)
+            if label is None:
+                env.pop(key, None)
+                self._refresh_base(env, base)
+            else:
+                env[key] = label
+                if base:
+                    env[base] = _merge_labels([env.get(base), label], origin=target) or label
+        elif isinstance(target, ast.Subscript):
+            base = _dotted_target(target.value)
+            if base and label is not None:
+                env[base] = _merge_labels([env.get(base), label], origin=target) or label
         elif isinstance(target, (ast.Tuple, ast.List)):
             for item in target.elts:
                 self._bind_target(item, label, env)
@@ -344,6 +392,13 @@ class _FunctionFlow:
     def _kill_target(self, target: ast.AST, env: dict[str, TaintLabel]) -> None:
         if isinstance(target, ast.Name):
             env.pop(target.id, None)
+            self._clear_prefix(env, target.id)
+        elif isinstance(target, ast.Attribute):
+            key = _dotted_target(target)
+            env.pop(key, None)
+            self._refresh_base(env, _dotted_target(target.value))
+        elif isinstance(target, ast.Subscript):
+            env.pop(_dotted_target(target.value), None)
         elif isinstance(target, (ast.Tuple, ast.List)):
             for item in target.elts:
                 self._kill_target(item, env)
@@ -367,6 +422,9 @@ class _FunctionFlow:
         if isinstance(node, ast.Name):
             return env.get(node.id)
         if isinstance(node, ast.Attribute):
+            key = _dotted_target(node)
+            if key and key in env:
+                return env[key]
             return self._expr_label(node.value, env)
         if isinstance(node, ast.Subscript):
             base = _resolve_name(node.value, self.aliases)
@@ -376,6 +434,9 @@ class _FunctionFlow:
                     entry = self.mappings.sources.get("os.environ.get")
                 if entry is not None:
                     return self._source_label(entry, node)
+            key = _dotted_target(node)
+            if key and key in env:
+                return env[key]
             return self._expr_label(node.value, env)
         if isinstance(node, ast.Call):
             return self._call_label(node, env)
@@ -500,6 +561,23 @@ class _FunctionFlow:
                 result.append((index, label))
         return result
 
+    def _mark_container_call(self, call: ast.Call, env: dict[str, TaintLabel]) -> None:
+        """Помечает контейнер, если в метод добавлен помеченный элемент."""
+        if not isinstance(call.func, ast.Attribute):
+            return
+        if call.func.attr not in CONTAINER_METHODS:
+            return
+        base = _dotted_target(call.func.value)
+        if not base:
+            return
+        labels: list[TaintLabel | None] = [self._expr_label(arg, env) for arg in call.args]
+        labels.extend(self._expr_label(kw.value, env) for kw in call.keywords)
+        if not any(label is not None for label in labels):
+            return
+        merged = _merge_labels([env.get(base), *labels], origin=call)
+        if merged is not None:
+            env[base] = merged
+
     def _handle_calls(self, node: ast.AST, env: dict[str, TaintLabel]) -> None:
         for call in _iter_calls(node):
             name = _resolve_name(call.func, self.aliases)
@@ -512,6 +590,7 @@ class _FunctionFlow:
             if entry is not None:
                 for index, label in self._marked_arguments(call, env):
                     self._add_finding(entry.capability, label, call, index)
+            self._mark_container_call(call, env)
 
     def _add_finding(
         self,

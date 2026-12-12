@@ -100,3 +100,40 @@ examples:
     label: dangerous
     expected: [flow:NET_EXFIL]
     note: "Источник получен через from os import getenv."
+  - path: data/corpus/py/leak_dict.py
+    kind: python
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Секрет положен в словарь и уходит из подписки."
+  - path: data/corpus/py/leak_attr.py
+    kind: python
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Секрет записан в атрибут и уходит из атрибута."
+  - path: data/corpus/py/leak_list.py
+    kind: python
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Секрет добавлен в список и уходит из подписки."
+  - path: data/corpus/py/leak_aug.py
+    kind: python
+    label: dangerous
+    expected: [flow:NET_EXFIL]
+    note: "Секрет прибавлен к строке через +=."
+  - path: data/corpus/py/safe_containers.py
+    kind: python
+    label: safe
+    expected: []
+    note: "Контейнеры заполнены константами, источника нет."
+  - path: data/corpus/userscript/leak_cookie.user.js
+    kind: userscript
+    label: dangerous
+    expected: []
+    note: "Чтение cookie и GM_xmlhttpRequest; прослеживание JS появится в день 10."
+    exclude_base: true
+  - path: data/corpus/userscript/safe_theme.user.js
+    kind: userscript
+    label: safe
+    expected: []
+    note: "Только изменение стилей страницы."
+    exclude_base: true

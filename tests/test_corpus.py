@@ -30,7 +30,7 @@ def test_manifest_is_valid():
 
     assert 20 <= len(examples) <= 30
     for item in examples:
-        assert item["kind"] in {"notebook", "python"}
+        assert item["kind"] in {"notebook", "python", "userscript"}
         assert item["label"] in {"safe", "dangerous"}
         assert (ROOT / item["path"]).exists(), item["path"]
         assert set(item["expected"]) <= KNOWN_RULES, item["path"]
@@ -39,7 +39,7 @@ def test_manifest_is_valid():
 
 def test_safe_examples_have_no_findings():
     for item in _examples():
-        if item["label"] != "safe":
+        if item["label"] != "safe" or item["kind"] == "userscript":
             continue
         report = analyze_file(ROOT / item["path"])
         assert report.findings == [], item["path"]
@@ -47,7 +47,7 @@ def test_safe_examples_have_no_findings():
 
 def test_dangerous_examples_match_expected():
     for item in _examples():
-        if item["label"] != "dangerous":
+        if item["label"] != "dangerous" or item["kind"] == "userscript":
             continue
         report = analyze_file(ROOT / item["path"])
         predicted = {finding.rule_id for finding in report.findings}

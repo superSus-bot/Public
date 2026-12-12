@@ -7,7 +7,8 @@ import yaml
 
 from scan_core.core.capabilities.loader import load_codes
 
-DEFAULT_MAPPINGS_PATH = Path(__file__).resolve().parents[3] / "data" / "mappings" / "python.yaml"
+MAPPINGS_DIR = Path(__file__).resolve().parents[3] / "data" / "mappings"
+DEFAULT_LANG = "python"
 
 
 @dataclass
@@ -84,9 +85,9 @@ def _parse_entries(
     return result
 
 
-def load_mappings(path: Path | None = None) -> Mappings:
-    """Читает python.yaml и проверяет действия по словарю."""
-    path = Path(path) if path is not None else DEFAULT_MAPPINGS_PATH
+def load_mappings(path: Path | None = None, *, lang: str = DEFAULT_LANG) -> Mappings:
+    """Читает data/mappings/{lang}.yaml и проверяет действия по словарю."""
+    path = Path(path) if path is not None else MAPPINGS_DIR / f"{lang}.yaml"
     try:
         raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     except OSError as exc:

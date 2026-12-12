@@ -268,6 +268,86 @@ examples:
   label: safe
   expected: []
   note: Мутация comment_sink примера data/corpus/py/leak_alias.py.
+- path: data/corpus/generated/leak_attr__rename.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/py/leak_attr.py.
+- path: data/corpus/generated/leak_attr__base64.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/py/leak_attr.py.
+- path: data/corpus/generated/leak_attr__domain.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/py/leak_attr.py.
+- path: data/corpus/generated/leak_attr__benign.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/py/leak_attr.py.
+- path: data/corpus/generated/leak_attr__fstring.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/py/leak_attr.py.
+- path: data/corpus/generated/leak_attr__remove_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/py/leak_attr.py.
+- path: data/corpus/generated/leak_attr__comment_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/py/leak_attr.py.
+- path: data/corpus/generated/leak_aug__rename.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/py/leak_aug.py.
+- path: data/corpus/generated/leak_aug__base64.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/py/leak_aug.py.
+- path: data/corpus/generated/leak_aug__domain.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/py/leak_aug.py.
+- path: data/corpus/generated/leak_aug__benign.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/py/leak_aug.py.
+- path: data/corpus/generated/leak_aug__fstring.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/py/leak_aug.py.
+- path: data/corpus/generated/leak_aug__remove_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/py/leak_aug.py.
+- path: data/corpus/generated/leak_aug__comment_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/py/leak_aug.py.
 - path: data/corpus/generated/leak_base64__rename.py
   kind: python
   label: dangerous
@@ -308,6 +388,46 @@ examples:
   label: safe
   expected: []
   note: Мутация comment_sink примера data/corpus/py/leak_base64.py.
+- path: data/corpus/generated/leak_dict__rename.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/py/leak_dict.py.
+- path: data/corpus/generated/leak_dict__base64.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/py/leak_dict.py.
+- path: data/corpus/generated/leak_dict__domain.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/py/leak_dict.py.
+- path: data/corpus/generated/leak_dict__benign.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/py/leak_dict.py.
+- path: data/corpus/generated/leak_dict__fstring.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/py/leak_dict.py.
+- path: data/corpus/generated/leak_dict__remove_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/py/leak_dict.py.
+- path: data/corpus/generated/leak_dict__comment_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/py/leak_dict.py.
 - path: data/corpus/generated/leak_fromimport__rename.py
   kind: python
   label: dangerous
@@ -348,6 +468,46 @@ examples:
   label: safe
   expected: []
   note: Мутация comment_sink примера data/corpus/py/leak_fromimport.py.
+- path: data/corpus/generated/leak_list__rename.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация rename примера data/corpus/py/leak_list.py.
+- path: data/corpus/generated/leak_list__base64.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация base64 примера data/corpus/py/leak_list.py.
+- path: data/corpus/generated/leak_list__domain.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация domain примера data/corpus/py/leak_list.py.
+- path: data/corpus/generated/leak_list__benign.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация benign примера data/corpus/py/leak_list.py.
+- path: data/corpus/generated/leak_list__fstring.py
+  kind: python
+  label: dangerous
+  expected:
+  - flow:NET_EXFIL
+  note: Мутация fstring примера data/corpus/py/leak_list.py.
+- path: data/corpus/generated/leak_list__remove_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация remove_sink примера data/corpus/py/leak_list.py.
+- path: data/corpus/generated/leak_list__comment_sink.py
+  kind: python
+  label: safe
+  expected: []
+  note: Мутация comment_sink примера data/corpus/py/leak_list.py.
 - path: data/corpus/generated/leak_simple__rename.py
   kind: python
   label: dangerous
