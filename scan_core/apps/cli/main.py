@@ -34,19 +34,21 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     if args.output is not None:
         args.output.write_text(payload, encoding="utf-8")
     else:
-        print(payload)
+        sys.stdout.write(payload + "\n")
     return 0
 
 
 def _cmd_report(args: argparse.Namespace) -> int:
     report = analyze_file(args.file)
-    print(f"Оценка риска: {report.score.value:g} из 100")
-    print(f"Находок: {len(report.findings)}")
+    sys.stdout.write(f"Оценка риска: {report.score.value:g} из 100\n")
+    if report.score.explanation:
+        sys.stdout.write(f"Объяснение: {report.score.explanation}\n")
+    sys.stdout.write(f"Находок: {len(report.findings)}\n")
     for finding in report.findings:
         line = finding.locations[0].line if finding.locations else 0
-        print(f"- {finding.severity}, строка {line}: {finding.evidence}")
+        sys.stdout.write(f"- {finding.severity}, строка {line}: {finding.evidence}\n")
     if report.incomplete_flags:
-        print("Неполнота: " + ", ".join(report.incomplete_flags))
+        sys.stdout.write("Неполнота: " + ", ".join(report.incomplete_flags) + "\n")
     return 0
 
 

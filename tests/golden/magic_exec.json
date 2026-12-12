@@ -1,0 +1,99 @@
+{
+  "artifact_ids": [
+    "nb:magic_exec.ipynb"
+  ],
+  "findings": [
+    {
+      "confidence": 0.9,
+      "evidence": "!cat /etc/passwd",
+      "id": "magic:exec:1:0:0",
+      "locations": [
+        {
+          "col": 0,
+          "file": "data/corpus/notebook/magic_exec.ipynb",
+          "line": 1
+        }
+      ],
+      "paths": [
+        {
+          "locations": [
+            {
+              "col": 0,
+              "file": "data/corpus/notebook/magic_exec.ipynb",
+              "line": 1
+            }
+          ],
+          "minimal_fragment": "!cat /etc/passwd",
+          "nodes": [
+            {
+              "id": "magic:exec:1:0:0",
+              "kind": "node",
+              "location": {
+                "col": 0,
+                "file": "data/corpus/notebook/magic_exec.ipynb",
+                "line": 1
+              }
+            }
+          ],
+          "reproducer_hash": ""
+        }
+      ],
+      "rule_id": "magic:exec",
+      "severity": "high"
+    },
+    {
+      "confidence": 0.9,
+      "evidence": "api_key=sk-proj-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "id": "output:read_env:5:0:0",
+      "locations": [
+        {
+          "col": 0,
+          "file": "data/corpus/notebook/magic_exec.ipynb",
+          "line": 5
+        }
+      ],
+      "paths": [
+        {
+          "locations": [
+            {
+              "col": 0,
+              "file": "data/corpus/notebook/magic_exec.ipynb",
+              "line": 5
+            }
+          ],
+          "minimal_fragment": "api_key=sk-proj-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "nodes": [
+            {
+              "id": "output:read_env:5:0:0",
+              "kind": "node",
+              "location": {
+                "col": 0,
+                "file": "data/corpus/notebook/magic_exec.ipynb",
+                "line": 5
+              }
+            }
+          ],
+          "reproducer_hash": ""
+        }
+      ],
+      "rule_id": "output:read_env",
+      "severity": "high"
+    }
+  ],
+  "graph_ref": "",
+  "incomplete_flags": [
+    "notebook_parse:1"
+  ],
+  "schema_version": "1.0",
+  "score": {
+    "calibrated_prob": 0.6,
+    "components": {
+      "findings_count": 2.0,
+      "high": 2.0,
+      "low": 0.0,
+      "medium": 0.0
+    },
+    "explanation": "Оценка построена из 2 находок: 2 высокие. Основные риски: выполнение команд оболочки, секрет в выводе.",
+    "value": 60.0
+  }
+}

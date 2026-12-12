@@ -1,0 +1,20 @@
+{
+  "artifact_ids": [
+    "nb:safe_simple.ipynb"
+  ],
+  "findings": [],
+  "graph_ref": "",
+  "incomplete_flags": [],
+  "schema_version": "1.0",
+  "score": {
+    "calibrated_prob": 0.0,
+    "components": {
+      "findings_count": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "medium": 0.0
+    },
+    "explanation": "Находок нет — оценка 0.",
+    "value": 0.0
+  }
+}

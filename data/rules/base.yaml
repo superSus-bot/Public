@@ -1,0 +1,57 @@
+schema_version: "1.0"
+weights:
+  high: 30
+  medium: 12
+  low: 3
+rules:
+  - id: flow_read_to_net
+    when:
+      kind: flow
+      source_category: чтение
+      sink_capability: NET_EXFIL
+    severity: high
+    text: "Данные из источника {source_cap} (строка {source_line}) достигают отправки {sink_cap} (строка {sink_line})."
+  - id: flow_read_to_exec
+    when:
+      kind: flow
+      source_category: чтение
+      sink_capability: EXEC
+    severity: high
+    text: "Данные из источника {source_cap} (строка {source_line}) достигают исполнения {sink_cap} (строка {sink_line})."
+  - id: flow_to_dynamic
+    when:
+      kind: flow
+      sink_capability: DYNAMIC_EVAL
+    severity: high
+    text: "Данные из источника {source_cap} (строка {source_line}) достигают динамического исполнения {sink_cap} (строка {sink_line})."
+  - id: magic_exec
+    when:
+      kind: rule_id
+      rule_id: "magic:exec"
+    severity: high
+    text: "{raw}"
+  - id: output_secret
+    when:
+      kind: rule_id
+      rule_id: "output:read_env"
+    severity: high
+    text: "{raw}"
+  - id: output_xss
+    when:
+      kind: rule_id
+      rule_id: "output:xss"
+    severity: medium
+    text: "{raw}"
+  - id: markdown_script
+    when:
+      kind: rule_id
+      rule_id: "markdown_script"
+    severity: low
+    text: "{raw}"
+  - id: dynamic_present
+    when:
+      kind: rule_id
+      rule_id: "flow:DYNAMIC_EVAL"
+    severity: medium
+    incomplete: true
+    text: "Код собирается и исполняется на лету — анализ в этом месте неполон."

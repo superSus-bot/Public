@@ -4,16 +4,18 @@ from __future__ import annotations
 
 import hashlib
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from types import ModuleType
 
 from scan_core.adapters.notebook import adapter as notebook_adapter
-from scan_core.core.contracts import Finding, Report, RiskScore
+from scan_core.core.contracts import AnalysisRun, Finding, Report
+from scan_core.core.limits import Limits, check_cells, check_file_size, check_time
+from scan_core.core.rules.engine import apply_rules
+from scan_core.core.rules.loader import load_rules
+from scan_core.core.scoring.score import score_findings
 
 ADAPTERS = [notebook_adapter]
-
-SEVERITY_POINTS = {"high": 30, "medium": 12, "low": 3}
-MAX_SCORE = 100.0
 
 
 def detect_adapter(path: Path) -> ModuleType:
@@ -40,29 +42,106 @@ def _finding_sort_key(finding: Finding) -> tuple[int, int, str]:
     return (location.line, location.col, finding.id)
 
 
-def _score(findings: list[Finding]) -> RiskScore:
-    """Считает оценку риска по важности находок."""
-    value = min(MAX_SCORE, sum(SEVERITY_POINTS.get(item.severity, 0) for item in findings))
-    return RiskScore(
-        value=value,
-        calibrated_prob=value / MAX_SCORE,
-        components={"findings_count": len(findings)},
-        explanation=f"Оценка построена из {len(findings)} находок",
+def _dedupe(items: list[str]) -> list[str]:
+    result: list[str] = []
+    seen: set[str] = set()
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
+
+
+def _run_id() -> str:
+    return f"run-{int(time.time())}"
+
+
+def _analysis_run(
+    run_id: str,
+    started_at: datetime,
+    started: float,
+    limit_flags: list[str],
+    coverage: dict[str, float],
+) -> AnalysisRun:
+    return AnalysisRun(
+        id=run_id,
+        started=started_at.isoformat(timespec="seconds"),
+        duration_s=round(time.monotonic() - started, 6),
+        limits_hit=_dedupe(limit_flags),
+        coverage=coverage,
     )
 
 
-def analyze_file(path: Path) -> Report:
-    """Загружает файл, запускает адаптер и собирает отчёт."""
-    adapter = detect_adapter(path)
-    artifact = adapter.load(path)
-    artifact.hash = _file_hash(Path(path))
-    findings = sorted(adapter.analyze(artifact), key=_finding_sort_key)
-    flags = artifact.metadata.get("_incomplete_flags", [])
-    incomplete_flags = [str(flag) for flag in flags] if isinstance(flags, list) else []
-    return Report(
-        run_id=f"run-{int(time.time())}",
+def analyze(path: Path, limits: Limits | None = None) -> tuple[Report, AnalysisRun]:
+    """Загружает файл, применяет правила и оценку, возвращает отчёт и сведения о запуске."""
+    source = Path(path)
+    limits = limits or Limits()
+    started_at = datetime.now(UTC)
+    started = time.monotonic()
+    rules = load_rules()
+    limit_flags: list[str] = []
+
+    size_flag = check_file_size(source, limits)
+    if size_flag is not None:
+        limit_flags.append(size_flag)
+        run_id = _run_id()
+        report = Report(
+            run_id=run_id,
+            artifact_ids=[],
+            findings=[],
+            score=score_findings([], rules.weights),
+            incomplete_flags=list(limit_flags),
+        )
+        run = _analysis_run(run_id, started_at, started, limit_flags, {})
+        return report, run
+
+    adapter = detect_adapter(source)
+    artifact = adapter.load(source)
+    artifact.hash = _file_hash(source)
+
+    cells_count = artifact.metadata.get("cells_count")
+    if not isinstance(cells_count, int):
+        cells_count = 0
+    cells_flag = check_cells(cells_count, limits)
+    if cells_flag is not None:
+        limit_flags.append(cells_flag)
+
+    time_flag = check_time(started, limits)
+    if time_flag is not None:
+        limit_flags.append(time_flag)
+
+    findings: list[Finding] = []
+    engine_flags: list[str] = []
+    if time_flag is None:
+        findings, engine_flags = apply_rules(adapter.analyze(artifact), rules)
+        findings = sorted(findings, key=_finding_sort_key)
+        after_flag = check_time(started, limits)
+        if after_flag is not None:
+            limit_flags.append(after_flag)
+
+    flags = list(limit_flags)
+    adapter_flags = artifact.metadata.get("_incomplete_flags", [])
+    if isinstance(adapter_flags, list):
+        flags.extend(str(flag) for flag in adapter_flags)
+    flags.extend(engine_flags)
+
+    run_id = _run_id()
+    report = Report(
+        run_id=run_id,
         artifact_ids=[artifact.id],
         findings=findings,
-        score=_score(findings),
-        incomplete_flags=incomplete_flags,
+        score=score_findings(findings, rules.weights),
+        incomplete_flags=_dedupe(flags),
     )
+    coverage = {
+        "findings_count": float(len(findings)),
+        "cells": float(cells_count),
+    }
+    run = _analysis_run(run_id, started_at, started, limit_flags, coverage)
+    return report, run
+
+
+def analyze_file(path: Path, limits: Limits | None = None) -> Report:
+    """Возвращает только отчёт (совместимость с командной строкой)."""
+    report, _run = analyze(path, limits)
+    return report

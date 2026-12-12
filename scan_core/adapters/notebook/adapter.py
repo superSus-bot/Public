@@ -114,6 +114,7 @@ def _simple_finding(
     ordinal: int,
 ) -> Finding:
     """Строит находку из одного места через модели контрактов."""
+    file = Path(file).as_posix()
     location = Location(file=file, line=max(1, line), col=max(0, col))
     node = FlowNode(
         id=f"{rule_id}:{location.line}:{location.col}:{ordinal}",

@@ -193,7 +193,7 @@ class _FunctionFlow:
     def _location(self, node: ast.AST) -> Location:
         line = getattr(node, "lineno", 1) + self.base_line - 1
         col = getattr(node, "col_offset", 0)
-        return Location(file=self.filename, line=max(1, line), col=max(0, col))
+        return Location(file=Path(self.filename).as_posix(), line=max(1, line), col=max(0, col))
 
     def _line_text(self, node: ast.AST) -> str:
         index = getattr(node, "lineno", 1) - 1
@@ -531,15 +531,23 @@ class _FunctionFlow:
             current = current.predecessor
         chain.reverse()
         kinds = {id(item.origin): item.kind for item in chain if item.origin is not None}
+        capabilities = {
+            id(item.origin): item.capability for item in chain if item.origin is not None
+        }
 
         nodes: list[FlowNode] = []
         locations: list[Location] = []
         for index, node in enumerate(label.path()):
             location = self._location(node)
+            kind = kinds.get(id(node), "node")
+            node_id = f"n{index}:{location.line}:{location.col}"
+            if kind == "source" and capabilities.get(id(node)):
+                # Движок правил берёт отсюда действие источника.
+                node_id = f"n{index}:{capabilities[id(node)]}:{location.line}:{location.col}"
             nodes.append(
                 FlowNode(
-                    id=f"n{index}:{location.line}:{location.col}",
-                    kind=kinds.get(id(node), "node"),
+                    id=node_id,
+                    kind=kind,
                     location=location,
                 )
             )
@@ -554,7 +562,7 @@ class _FunctionFlow:
         )
         locations.append(sink_location)
 
-        evidence = self._line_text(sink)
+        fragment = self._line_text(sink)
         finding = Finding(
             id=f"{rule_id}:{sink_location.line}:{sink_location.col}:{argument_index}",
             rule_id=rule_id,
@@ -564,10 +572,10 @@ class _FunctionFlow:
                 EvidencePath(
                     nodes=nodes,
                     locations=list(locations),
-                    minimal_fragment=evidence,
+                    minimal_fragment=fragment,
                 )
             ],
-            evidence=evidence,
+            evidence="",
             locations=list(locations),
         )
         self.findings.append(finding)
@@ -664,9 +672,9 @@ def main(argv: list[str] | None = None) -> int:
     unit = CodeUnit(
         id=path.name,
         artifact_id="",
-        path=str(path),
+        path=path.as_posix(),
         lang="python",
-        location=Location(file=str(path), line=1, col=0),
+        location=Location(file=path.as_posix(), line=1, col=0),
     )
     result = analyze_unit(unit, source, mappings)
     for finding in result.findings:
